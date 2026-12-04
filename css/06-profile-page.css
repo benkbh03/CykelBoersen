@@ -3947,3 +3947,10 @@ margin: 0; color: var(--charcoal); line-height: 1.15;
   font-weight: var(--weight-semibold);
   margin-top: var(--space-1);
 }
+
+/* By som kortet ikke kan placere (js/city-normalize.js). En besked, ikke en
+   fejl: annoncen kan stadig gemmes. */
+.city-unknown-hint {
+  margin: var(--space-1) 0 0; font-family: var(--font-sans);
+  font-size: var(--text-sm); color: var(--muted);
+}

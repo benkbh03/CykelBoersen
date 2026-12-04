@@ -16,6 +16,7 @@
 
 import { bikeTitle } from './utils.js';
 import { cleanText } from './ai-suggestion-clean.js';
+import { normalizeCityInput } from './city-normalize.js';
 
 // Cykeltyper hvor affjedring giver mening (hardtail/fully)
 const SUSPENSION_TYPES = ['Mountainbike', 'Gravel', 'El-cykel'];
@@ -48,7 +49,7 @@ export function readBikeForm(getVal, { colors = [], upgrades = [], isDealerListi
     giveaway,
     price:     giveaway ? 0 : parseInt(getVal('sell-price')),
     year:      parseInt(getVal('sell-year')) || null,
-    city:      getVal('sell-city'),
+    city:      normalizeCityInput(getVal('sell-city')),
     desc:      getVal('sell-desc'),
     type,
     size:      getVal('sell-size') || null,
