@@ -4,6 +4,7 @@
 
 import { renderColorSwatches, getSelectedColors } from './color-swatches.js';
 import { bikeTitle } from './utils.js';
+import { normalizeCityInput, attachCityHint } from './city-normalize.js';
 import { pathIsBike } from './bike-url.js';
 import { mountUpgradesEditor, UPGRADE_PROMINENT_TYPES } from './bike-upgrades.js';
 
@@ -305,7 +306,7 @@ export function createListingEdit({
     renderEditNewImages();
 
     const editCityInput = document.getElementById('edit-bike-city');
-    if (editCityInput) attachCityAutocomplete(editCityInput);
+    if (editCityInput) { attachCityAutocomplete(editCityInput); attachCityHint(editCityInput); }
 
     // Type-tilpassede tekniske felter (som salg-formen): vis kun de relevante.
     updateEditFieldsVisibility(b.type);
@@ -399,7 +400,7 @@ export function createListingEdit({
       const giveaway = !!document.getElementById('edit-giveaway')?.checked;
       const price = giveaway ? 0 : parseInt(document.getElementById('edit-price').value);
       const desc  = document.getElementById('edit-description').value;
-      const city  = document.getElementById('edit-bike-city').value.trim();
+      const city  = normalizeCityInput(document.getElementById('edit-bike-city').value);
       if (!title || !type || !cond || !city) { showToast('Udfyld alle påkrævede felter', 'advarsel'); return; }
       if (!giveaway && (!Number.isFinite(price) || price < 1 || price > 9999999)) {
         showToast('Angiv en gyldig pris mellem 1 og 9.999.999 kr.', 'advarsel'); return;
@@ -439,7 +440,7 @@ export function createListingEdit({
       price:       document.getElementById('edit-giveaway')?.checked ? 0 : parseInt(document.getElementById('edit-price').value),
       is_giveaway: !!document.getElementById('edit-giveaway')?.checked,
       year:        parseInt(document.getElementById('edit-year').value) || null,
-      city:        document.getElementById('edit-bike-city').value,
+      city:        normalizeCityInput(document.getElementById('edit-bike-city').value),
       color:       (() => { const cs = getSelectedColors(document.getElementById('edit-color-grid')); return cs.length ? cs.join(', ') : null; })(),
       colors:      (() => { const cs = getSelectedColors(document.getElementById('edit-color-grid')); return cs.length ? cs : null; })(),
       description: document.getElementById('edit-description').value,

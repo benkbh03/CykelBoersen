@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { ADRESSE_API } from './adresse-api.js';
+import { normalizeCityInput } from './city-normalize.js';
 
 /* Hardcoded by-centre for kendte danske byer. Bruges som første lookup
    før DAWA — fordi DAWA's polygon-baserede 'visueltcenter' kan lande i
@@ -226,6 +227,9 @@ function _normalizeCity(city) {
 
 // Slå dansk by op — hardcoded liste først, derefter /postnumre
 export function geocodeCity(city) {
+  // "København 2000" → "Frederiksberg": postnummeret afgør byen, uanset om
+  // det står før eller efter navnet (se js/city-normalize.js).
+  city = normalizeCityInput(city) || city;
   var nameLower = _normalizeCity(city);
   var key = nameLower;
   if (_geocodeCache[key] !== undefined) return Promise.resolve(_geocodeCache[key]);

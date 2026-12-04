@@ -14,6 +14,7 @@ import { cleanAiSuggestion, cleanText, NOT_BIKE_MESSAGE } from './ai-suggestion-
 import { mountUpgradesEditor, normalizeUpgrades, UPGRADE_PROMINENT_TYPES } from './bike-upgrades.js';
 import { bikePath } from './bike-url.js';
 import { conditionTagClass } from './condition-tag.js';
+import { attachCityHint } from './city-normalize.js';
 import { readActingAs, readBikeForm, validateBikeForm, buildBikeRow } from './sell-submit.js';
 import { readDraftFields, writeDraftFields, clearDraft, readDraftImages, writeDraftImages } from './sell-draft-store.js';
 
@@ -1421,7 +1422,7 @@ export function createSellPage({
       });
       // By-autocomplete for private sælgere (grov bymidte, ikke præcis adresse)
       const sellCity = document.getElementById('sell-city');
-      if (sellCity) attachCityAutocomplete(sellCity);
+      if (sellCity) { attachCityAutocomplete(sellCity); attachCityHint(sellCity); }
       if (!_isAcc()) {
         mountUpgradesEditor(document.getElementById('sell-upgrades-editor'), {
           initial: _cachedUpgrades(),
