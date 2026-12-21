@@ -30,7 +30,7 @@ export function createAuthActions({ supabase, showToast, btnLoading, enableFocus
     if (!email) { showToast('Indtast din e-mail', 'advarsel'); return; }
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: 'https://xn--cykelbrsen-5cb.dk/',
+      redirectTo: `${window.location.origin}/`,
     });
 
     if (error) {
@@ -44,7 +44,7 @@ export function createAuthActions({ supabase, showToast, btnLoading, enableFocus
   async function signInWithGoogle() {
     await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: 'https://xn--cykelbrsen-5cb.dk/' },
+      options: { redirectTo: `${window.location.origin}/` },
     });
   }
 

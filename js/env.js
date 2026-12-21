@@ -14,6 +14,10 @@ const PRODUCTION_HOSTS = [
   'cykelbørsen.dk',
   'xn--cykelbrsen-5cb.dk',
   'www.xn--cykelbrsen-5cb.dk',
+  // Kommende hoveddomæne (skiftet planlagt dec. 2026). Står her før
+  // skiftet, så en cachet env.js aldrig sender den nye adresse til staging.
+  'cykelboersen.dk',
+  'www.cykelboersen.dk',
 ];
 
 const PRODUCTION = {
