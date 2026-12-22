@@ -319,16 +319,17 @@ Deno.serve(async (req) => {
         "x-api-key":         ANTHROPIC_API_KEY,
         "anthropic-version": "2023-06-01",
       },
+      // Sonnet 4.5 blev lukket af Anthropic 30. nov. 2026. Sonnet 5.5 tager
+      // hverken assistant-prefill eller temperature (begge giver 400), så
+      // JSON-formen styres af systemprompten, og svaret renses nedenfor.
+      // Lav effort: opgaven er at læse et billede, ikke at ræsonnere længe.
       body: JSON.stringify({
-        model:       "claude-sonnet-4-5-20250929",
-        max_tokens:  800,
-        temperature: 0,
-        system:      SYSTEM_PROMPT,
+        model:         "claude-sonnet-5-5",
+        max_tokens:    4000,
+        output_config: { effort: "low" },
+        system:        SYSTEM_PROMPT,
         messages: [
           { role: "user", content: userContent },
-          // Kun "{" som prefill. Tidligere stod '{"brand":"' her, og så kunne
-          // modellen ikke svare null på mærket, kun skrive ordet "null".
-          { role: "assistant", content: "{" },
         ],
       }),
     });
@@ -343,11 +344,14 @@ Deno.serve(async (req) => {
     }
 
     const data = await response.json();
-    const rawText = data.content?.[0]?.text ?? "";
-
-    // Pga. assistant-prefill ("{") skal vi rekonstruere JSON.
-    // Modellen fortsætter fra hvor vi stoppede, så vi prepender prefix'et.
-    const reconstructed = "{" + rawText;
+    // Svaret kan indeholde thinking-blokke før teksten; tag tekstblokkene.
+    const rawText = Array.isArray(data.content)
+      ? data.content.filter((b: any) => b?.type === "text").map((b: any) => b.text).join("")
+      : "";
+    if (!rawText) {
+      console.error("Tomt AI-svar:", data.stop_reason, JSON.stringify(data.stop_details ?? null));
+    }
+    const reconstructed = rawText;
 
     // Forsøg at parse JSON – strip evt. markdown fences
     const cleaned = reconstructed
