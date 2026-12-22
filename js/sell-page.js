@@ -2152,7 +2152,7 @@ export function createSellPage({
     // annonce-data, og så står logoet som cyklens billede i forhåndsvisningen.
     try {
       const host = new URL(url).hostname.toLowerCase();
-      if (host.endsWith('xn--cykelbrsen-5cb.dk') || host.endsWith('cykelbørsen.dk') || host.endsWith('cykelboersen.pages.dev')) {
+      if (host.endsWith('xn--cykelbrsen-5cb.dk') || host.endsWith('cykelbørsen.dk') || host.endsWith('cykelboersen.dk') || host.endsWith('cykelboersen.pages.dev')) {
         setStatus('Det link er til Cykelbørsen. Indsæt linket til din annonce på DBA.', 'error');
         return;
       }
