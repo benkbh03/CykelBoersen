@@ -30,7 +30,7 @@ export const SITE = "https://cykelboersen.dk";
 /* Den officielle afsender. Bruges hvis secret EMAIL_FROM ikke er sat; den
    tidligere fallback var Resends testadresse, som kun leverer til
    kontoejeren, så mails forsvandt uden fejl. */
-export const EMAIL_FROM = Deno.env.get("EMAIL_FROM") ?? "Cykelbørsen <hej@cykelboersen.dk>";
+export const EMAIL_FROM = Deno.env.get("EMAIL_FROM") ?? "Cykelbørsen <hej@xn--cykelbrsen-5cb.dk>";
 
 export function esc(v: unknown): string {
   return String(v ?? "").replace(/[&<>"']/g, (c) =>
@@ -124,7 +124,7 @@ export function layout(content: string, reason = ""): string {
         </tr>
         <tr>
           <td style="padding:16px 32px 0;font:12px/1.5 ${FONT};color:${MUTED};">
-            ${reason ? `${reason}<br>` : ""}Cykelbørsen · <a href="${SITE}" style="color:${MUTED};">cykelboersen.dk</a> · <a href="mailto:hej@cykelboersen.dk" style="color:${MUTED};">hej@cykelbørsen.dk</a>
+            ${reason ? `${reason}<br>` : ""}Cykelbørsen · <a href="${SITE}" style="color:${MUTED};">cykelboersen.dk</a> · <a href="mailto:hej@xn--cykelbrsen-5cb.dk" style="color:${MUTED};">hej@cykelbørsen.dk</a>
           </td>
         </tr>
       </table>

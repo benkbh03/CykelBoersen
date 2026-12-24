@@ -58,7 +58,7 @@ export const footerContent = {
       <p style="margin-bottom:24px;">Cykelbørsen er startet i 2025 og drives fra København.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">Virksomhedsoplysninger</h3>
-      <p style="font-size:0.88rem;">Cykelbørsen v/ Benjamin Vojdeman<br>CVR: 46403568<br>E-mail: hej@cykelboersen.dk</p>
+      <p style="font-size:0.88rem;">Cykelbørsen v/ Benjamin Vojdeman<br>CVR: 46403568<br>E-mail: hej@cykelbørsen.dk</p>
     `
   },
   terms: {
@@ -68,7 +68,7 @@ export const footerContent = {
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">1. Introduktion og tjenesteyder</h3>
       <p style="margin-bottom:8px;">Cykelbørsen (i det følgende "vi", "os" eller "platformen") er en online markedsplads der formidler kontakt mellem private sælgere, forhandlere og købere af brugte cykler i Danmark. Platformen er tilgængelig via <strong>cykelbørsen.dk</strong>. Ved at oprette en konto eller benytte platformen accepterer du disse vilkår i deres helhed.</p>
-      <p style="margin-bottom:16px;font-size:0.88rem;"><strong>Virksomhedsoplysninger:</strong><br>Cykelbørsen v/ Benjamin Vojdeman<br>CVR: 46403568<br>Sydvestvej 61, st. 4, 2600 Glostrup<br>E-mail: hej@cykelboersen.dk</p>
+      <p style="margin-bottom:16px;font-size:0.88rem;"><strong>Virksomhedsoplysninger:</strong><br>Cykelbørsen v/ Benjamin Vojdeman<br>CVR: 46403568<br>Sydvestvej 61, st. 4, 2600 Glostrup<br>E-mail: hej@cykelbørsen.dk</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">2. Brugeroprettelse og konto</h3>
       <p style="margin-bottom:8px;">For at oprette annoncer eller kontakte sælgere skal du oprette en konto med en gyldig e-mailadresse. Du er ansvarlig for:</p>
@@ -158,7 +158,7 @@ export const footerContent = {
       <p style="margin-bottom:16px;">Disse vilkår er underlagt dansk ret. Eventuelle tvister skal forsøges løst i mindelighed. Hvis dette ikke er muligt, afgøres tvisten ved de danske domstole. Som forbruger kan du også klage til <a href="https://naevneneshus.dk" target="_blank" rel="noopener" style="color:var(--rust);text-decoration:underline;">Nævnenes Hus</a> eller <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener" style="color:var(--rust);text-decoration:underline;">EU's online klageportal</a>.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">14. Kontakt</h3>
-      <p>Ved spørgsmål til disse vilkår kan du kontakte os på <strong>hej@cykelboersen.dk</strong>. Se virksomhedsoplysninger i sektion 1.</p>
+      <p>Ved spørgsmål til disse vilkår kan du kontakte os på <strong>hej@cykelbørsen.dk</strong>. Se virksomhedsoplysninger i sektion 1.</p>
     `
   },
   privacy: {
@@ -168,7 +168,7 @@ export const footerContent = {
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">1. Dataansvarlig</h3>
       <p style="margin-bottom:8px;">Dataansvarlig for behandlingen af dine personoplysninger er:</p>
-      <p style="margin-bottom:16px;font-size:0.88rem;"><strong>Cykelbørsen v/ Benjamin Vojdeman</strong><br>CVR: 46403568<br>Sydvestvej 61, st. 4, 2600 Glostrup<br>E-mail: hej@cykelboersen.dk</p>
+      <p style="margin-bottom:16px;font-size:0.88rem;"><strong>Cykelbørsen v/ Benjamin Vojdeman</strong><br>CVR: 46403568<br>Sydvestvej 61, st. 4, 2600 Glostrup<br>E-mail: hej@cykelbørsen.dk</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">2. Hvilke personoplysninger indsamler vi?</h3>
       <p style="margin-bottom:8px;">Vi indsamler følgende kategorier af personoplysninger:</p>
@@ -308,7 +308,7 @@ export const footerContent = {
         <li><strong>Ret til dataportabilitet</strong> (art. 20): Du kan anmode om at modtage dine data i et struktureret, maskinlæsbart format.</li>
         <li><strong>Ret til indsigelse</strong> (art. 21): Du kan gøre indsigelse mod behandling baseret på legitim interesse.</li>
       </ul>
-      <p style="margin-bottom:16px;">For at udøve dine rettigheder, kontakt os på <strong>hej@cykelboersen.dk</strong>. Vi svarer inden for 30 dage.</p>
+      <p style="margin-bottom:16px;">For at udøve dine rettigheder, kontakt os på <strong>hej@cykelbørsen.dk</strong>. Vi svarer inden for 30 dage.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">9. Klage til tilsynsmyndighed</h3>
       <p style="margin-bottom:16px;">Hvis du mener at vi behandler dine personoplysninger i strid med GDPR, har du ret til at klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener" style="color:var(--rust);text-decoration:underline;">Datatilsynet</a> (datatilsynet.dk), Carl Jacobsens Vej 35, 2500 Valby, tlf. 33 19 32 00.</p>
@@ -317,7 +317,7 @@ export const footerContent = {
       <p style="margin-bottom:16px;">Vi kan opdatere denne privatlivspolitik. Væsentlige ændringer meddeles via e-mail til registrerede brugere. Den gældende version er altid tilgængelig her på platformen.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">11. Kontakt</h3>
-      <p>Spørgsmål om persondata rettes til <strong>hej@cykelboersen.dk</strong>. Se fulde virksomhedsoplysninger i sektion 1.</p>
+      <p>Spørgsmål om persondata rettes til <strong>hej@cykelbørsen.dk</strong>. Se fulde virksomhedsoplysninger i sektion 1.</p>
     `
   },
   cookies: {
@@ -414,7 +414,7 @@ export const footerContent = {
       <p style="margin-bottom:16px;">Du kan til enhver tid slette cookies, localStorage og sessionStorage i din browsers indstillinger. Bemærk at sletning af session-cookies logger dig ud af Cykelbørsen. Du kan også få cookie-banneret vist igen ved at slette browserdata for cykelbørsen.dk og genindlæse siden.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin-bottom:8px;">Kontakt</h3>
-      <p>Spørgsmål om vores brug af cookies rettes til <strong>hej@cykelboersen.dk</strong>.</p>
+      <p>Spørgsmål om vores brug af cookies rettes til <strong>hej@cykelbørsen.dk</strong>.</p>
     `
   },
   sortiment: {
@@ -460,7 +460,7 @@ export const footerContent = {
       <p style="margin-bottom:16px;">Sælger du en <strong>speed pedelec</strong> (over 25 km/t), skal du derudover tydeligt skrive i annoncen, at det er en speed pedelec, og at den kræver <strong>registrering, nummerplade, ansvarsforsikring og kørekort</strong> (mindst kategori AM). Så ved køber præcis hvad der følger med.</p>
 
       <h3 style="font-family:var(--font-sans);font-weight:var(--weight-heavy);letter-spacing:-0.02em;margin:24px 0 8px;">Tvivlstilfælde</h3>
-      <p style="margin-bottom:16px;">Er du i tvivl om din cykel hører hjemme på platformen, så skriv til <strong>hej@cykelboersen.dk</strong> med model og specs, så svarer vi indenfor et par timer.</p>
+      <p style="margin-bottom:16px;">Er du i tvivl om din cykel hører hjemme på platformen, så skriv til <strong>hej@cykelbørsen.dk</strong> med model og specs, så svarer vi indenfor et par timer.</p>
       <p style="margin-bottom:16px;">Vi forbeholder os retten til at fjerne annoncer der falder uden for ovenstående uden varsel, uanset om sælger er privatperson eller forhandler. Du kan altid læse den fulde paragraf i <a href="/vilkaar/" onclick="event.preventDefault();navigateTo('/vilkaar')" style="color:var(--rust);text-decoration:underline;">vilkår § 4a</a>.</p>
     `
   },
@@ -474,7 +474,7 @@ export const footerContent = {
           
           <div>
             <div style="font-weight:600;font-size:0.88rem;">E-mail</div>
-            <div style="color:var(--muted);font-size:0.85rem;">hej@cykelboersen.dk</div>
+            <div style="color:var(--muted);font-size:0.85rem;">hej@cykelbørsen.dk</div>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;padding:14px;background:var(--sand);border-radius:10px;border:1px solid var(--border);">
@@ -612,7 +612,7 @@ export const footerContent = {
       <ul style="margin-bottom:16px;">
         <li>Kun at behandle dine data inden for ovennævnte scope, og kun så længe dit samtykke er aktivt</li>
         <li>At føre audit-log for hver handling: hvilken admin oprettede eller rettede hvilken annonce hvornår (logges i <code>bikes.created_by_admin_id</code> + Supabase function-logs i 90 dage)</li>
-        <li>At gøre audit-loggen tilgængelig for dig på forespørgsel, så du kan altid kontakte os på <strong>hej@cykelboersen.dk</strong> for udtræk</li>
+        <li>At gøre audit-loggen tilgængelig for dig på forespørgsel, så du kan altid kontakte os på <strong>hej@cykelbørsen.dk</strong> for udtræk</li>
         <li>At sikre at kun verificerede Cykelbørsen-administratorer har adgang til funktionerne</li>
         <li>At indhente fornyet samtykke fra dig, før et udvidet omfang af Aftalen tages i brug</li>
       </ul>
@@ -636,7 +636,7 @@ export const footerContent = {
       <p style="margin-bottom:8px;">Cykelbørsen v/ Benjamin Vojdeman<br>
       CVR: 46403568<br>
       Sydvestvej 61, st. 4, 2600 Glostrup<br>
-      E-mail: <strong>hej@cykelboersen.dk</strong><br>
+      E-mail: <strong>hej@cykelbørsen.dk</strong><br>
       For udtræk af audit-log eller spørgsmål om denne aftale, kontakt os på ovenstående e-mail.</p>
 
       <p style="margin-top:24px;padding:14px;background:var(--sand);border-radius:10px;font-size:0.88rem;color:var(--muted);">Ved at aktivere onboarding-servicen i dine profilindstillinger bekræfter du at du har læst og accepteret denne databehandleraftale.</p>
