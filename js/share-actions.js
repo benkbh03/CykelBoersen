@@ -5,7 +5,7 @@ export function createShareActions({ showToast }) {
      falder vi tilbage på den gamle /bike/<uuid>, som stadig videresender. */
   function openShareModal(bikeId, title, path) {
     currentShareBikeId = bikeId;
-    var url  = 'https://cykelbørsen.dk' + (path ? path + '/' : '/bike/' + bikeId);
+    var url  = 'https://cykelboersen.dk' + (path ? path + '/' : '/bike/' + bikeId);
     var text = 'Tjek denne cykel på Cykelbørsen: ' + title;
 
     document.getElementById('share-link-input').value = url;

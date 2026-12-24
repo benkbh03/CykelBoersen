@@ -8,7 +8,7 @@ Test nye ting uden at røre rigtige brugeres data.
 
 | Hvor siden kører | Database |
 |---|---|
-| cykelbørsen.dk | Produktion (`ktufgncydxhkhfttojkh`) |
+| cykelboersen.dk (og det gamle cykelbørsen.dk) | Produktion (`ktufgncydxhkhfttojkh`) |
 | Alt andet: preview-links, localhost | Staging (når den er udfyldt i `js/env.js`) |
 
 På staging står der en orange bjælke nederst: "Staging: testdata". Er staging

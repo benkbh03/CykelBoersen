@@ -93,7 +93,7 @@ serve(async (req) => {
     // Stripe kræver ASCII-URLs — konvertér Unicode-domænet "cykelbørsen.dk" til
     // punycode, ellers fejler det med "Non-ASCII characters in URLs must be
     // percent-encoded". (Frontend sender Unicode-BASE_URL fra js/utils.js.)
-    let base = (return_url || "").split("?")[0] || "https://xn--cykelbrsen-5cb.dk/bliv-udlejer";
+    let base = (return_url || "").split("?")[0] || "https://cykelboersen.dk/bliv-udlejer";
     base = base.replace("cykelbørsen.dk", "xn--cykelbrsen-5cb.dk");
     const accountLink = await stripe.accountLinks.create({
       account: accountId,

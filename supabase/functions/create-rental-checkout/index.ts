@@ -27,7 +27,7 @@ const SUPABASE_URL         = Deno.env.get("SUPABASE_URL") ?? "";
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
 const PLATFORM_FEE_PCT = 0; // hold i sync med js/rental-data.js (0 % ved lancering)
-const BASE_URL = "https://xn--cykelbrsen-5cb.dk";
+const BASE_URL = "https://cykelboersen.dk";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin":  "*",

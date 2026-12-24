@@ -4,7 +4,7 @@ import { HOME_DESC } from './seo-text.js';
    Pure helper functions with no external dependencies.
    ============================================================ */
 
-export const BASE_URL = 'https://cykelbørsen.dk';
+export const BASE_URL = 'https://cykelboersen.dk';
 
 /* Canonical-URL med afsluttende skråstreg.
 

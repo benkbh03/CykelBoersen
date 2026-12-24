@@ -19,7 +19,7 @@ import { bikePath } from '../js/bike-url.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ktufgncydxhkhfttojkh.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_bxJ_gRDrsJ-XCWWUD6NiQA_1nlPDA2B';
-const BASE = 'https://xn--cykelbrsen-5cb.dk';
+const BASE = 'https://cykelboersen.dk';
 
 /* ---------- Statiske ruter ---------- */
 const STATIC_URLS = [

@@ -52,7 +52,7 @@ import { STATIC_PAGE_ROUTES } from '../js/config.js';
 import { BLOG_TITLE, BLOG_DESC, BRANDS_DESC, DEALERS_DESC, BECOME_DEALER_TITLE, BECOME_DEALER_DESC, brandTitle, brandDescription } from '../js/seo-text.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE_URL = 'https://cykelbørsen.dk'; // matcher BASE_URL i js/utils.js (canonical)
+const BASE_URL = 'https://cykelboersen.dk'; // matcher BASE_URL i js/utils.js (canonical)
 let TEMPLATE = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 // Supabase — samme publishable key som resten af appen (sikker at eksponere).
