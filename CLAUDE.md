@@ -41,7 +41,7 @@ CykelBoersen/
 ├── main.js             # App-bootstrap + orchestration (~2.800 linjer — feature-logik er splittet ud i js/*.js)
 ├── js/                 # 36 feature-moduler (~17.000 linjer total) — se ARCHITECTURE.md
 ├── css/                # 9 nummererede stylesheets (01-base → 09-compare, ~11.000 linjer total)
-├── CNAME               # GitHub Pages domæne (xn--cykelbrsen-5cb.dk)
+├── CNAME               # Rest fra GitHub Pages; siden hostes af Cloudflare Pages (projekt `cykelboersen`)
 ├── _redirects          # SPA routing: /* → /index.html 200
 ├── robots.txt          # Tillader alle crawlers + sitemap-link
 ├── sitemap.xml         # 6 URLs (homepage, om, vilkår, privacy, kontakt, bliv-forhandler)
@@ -553,11 +553,11 @@ Besked-emoji-konventioner: `💰` = bud, `✅` = accepteret, `✉️` = almindel
 
 ## Domæne og SEO
 
-- Unicode: `cykelbørsen.dk`
-- Punycode (DNS/CNAME): `xn--cykelbrsen-5cb.dk`
-- `BASE_URL = 'https://cykelbørsen.dk'` i `js/utils.js` — brugt til canonical + OG tags via `canonicalUrl(path)`, der altid ender stien på `/` (prerenderede sider serveres som `/rute/`; `/rute` svarer 301)
-- Del-links bruger Unicode-versionen: `https://cykelbørsen.dk/?bike=...`
-- Supabase redirect URLs bruger punycode
+- **Hoveddomæne (fra dec. 2026): `cykelboersen.dk`.** Hostes af Cloudflare Pages (projekt `cykelboersen`, custom domains i Workers & Pages).
+- Det gamle domæne `cykelbørsen.dk` (punycode `xn--cykelbrsen-5cb.dk`) sender videre med en 301 Redirect Rule i Cloudflare. Behold det og reglen for altid; behold også MX/DKIM/Resend-posterne dér, så den gamle hej@-adresse virker.
+- `BASE_URL = 'https://cykelboersen.dk'` i `js/utils.js` — brugt til canonical + OG tags via `canonicalUrl(path)`, der altid ender stien på `/` (prerenderede sider serveres som `/rute/`; `/rute` svarer 301). Kopier i `scripts/prerender.mjs`, `scripts/generate-sitemap.mjs`, `supabase/functions/sitemap` og `_shared/email.ts` (`SITE`)
+- Del-links: `https://cykelboersen.dk/...`
+- Supabase redirect URLs: både `https://cykelboersen.dk/**` og det gamle punycode-domæne står på listen
 - `updateSEOMeta(desc, path)` opdaterer meta-description, canonical og OG-tags ved routing
 - `index.html` har JSON-LD skemaer: Organization, WebSite + SearchAction, FAQPage
 - Per-annonce JSON-LD tilføjes dynamisk med `id="bike-jsonld"`; fjernes via `removeBikeJsonLd()` ved navigation

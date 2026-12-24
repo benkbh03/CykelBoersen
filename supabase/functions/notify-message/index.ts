@@ -5,7 +5,7 @@
 //   RESEND_API_KEY  – din Resend API-nøgle fra resend.com/api-keys
 //
 // Valgfri secrets:
-//   EMAIL_FROM    – f.eks. "Cykelbørsen <hej@xn--cykelbrsen-5cb.dk>"
+//   EMAIL_FROM    – f.eks. "Cykelbørsen <hej@cykelboersen.dk>"
 //                   Skal være et verificeret Resend-afsenderdomain.
 //                   Standard: den officielle afsender (se ../_shared/email.ts)
 //   ADMIN_EMAIL   – email der modtager kontaktformular-notifikationer
@@ -277,7 +277,7 @@ serve(async (req) => {
           : damage
             ? p(`${shop} har registreret en skade på cyklen og beholder ${kr(kept)} af dit depositum på ${kr(deposit)}.` +
                 (rest > 0 ? ` Resten, ${kr(rest)}, er refunderet til det kort, der blev betalt med.` : "")) +
-              p(`Er du uenig, så skriv til ${shop} direkte. Kommer I ikke videre, kan du skrive til os på hej@cykelbørsen.dk.`)
+              p(`Er du uenig, så skriv til ${shop} direkte. Kommer I ikke videre, kan du skrive til os på hej@cykelboersen.dk.`)
             : p(`${shop} har registreret, at cyklen er afleveret uden skader. Dit depositum på ${kr(deposit)} er refunderet til det kort, der blev betalt med. Det tager normalt 5 til 10 bankdage.`);
         const html = layout(
           heading(damage ? `Skade registreret på ${title}` : `Tak for lejen af ${title}`) + body +
@@ -342,8 +342,8 @@ serve(async (req) => {
         heading("Vi kunne ikke godkende jeres forhandlerprofil") +
         p(`Hej ${name || "der"}`) +
         p("Det skyldes som regel manglende dokumentation, eller at CVR-nummeret ikke kunne bekræftes.") +
-        p("Svar på denne mail eller skriv til hej@cykelbørsen.dk, så finder vi ud af det sammen.") +
-        button("mailto:hej@xn--cykelbrsen-5cb.dk", "Skriv til os"),
+        p("Svar på denne mail eller skriv til hej@cykelboersen.dk, så finder vi ud af det sammen.") +
+        button("mailto:hej@cykelboersen.dk", "Skriv til os"),
       );
       const result = await sendEmail(user.email, "Jeres forhandlerprofil på Cykelbørsen", html);
       return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });

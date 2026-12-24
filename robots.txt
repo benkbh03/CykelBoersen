@@ -51,4 +51,4 @@ Crawl-delay: 86400
 User-agent: MJ12bot
 Disallow: /
 
-Sitemap: https://xn--cykelbrsen-5cb.dk/sitemap.xml
+Sitemap: https://cykelboersen.dk/sitemap.xml

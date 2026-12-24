@@ -61,7 +61,7 @@ serve(async (req) => {
 
     const portalSession = await stripe.billingPortal.sessions.create({
       customer:   profile.stripe_customer_id,
-      return_url: return_url ?? "https://xn--cykelbrsen-5cb.dk/",
+      return_url: return_url ?? "https://cykelboersen.dk/",
     });
 
     return new Response(JSON.stringify({ url: portalSession.url }), {

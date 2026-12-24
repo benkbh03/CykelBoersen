@@ -23,14 +23,14 @@ const BORDER = "#E4E4E0";
 const SURFACE = "#F4F4F2";
 const FONT = "Arial,Helvetica,sans-serif";
 
-/* Links bruger punycode-formen: enkelte mailklienter ødelægger "ø" i en
-   href. Teksten læseren ser, er stadig cykelbørsen.dk. */
-export const SITE = "https://xn--cykelbrsen-5cb.dk";
+/* Hoveddomænet er cykelboersen.dk (siden dec. 2026). Det gamle
+   ø-domæne sender videre hertil med 301. */
+export const SITE = "https://cykelboersen.dk";
 
 /* Den officielle afsender. Bruges hvis secret EMAIL_FROM ikke er sat; den
    tidligere fallback var Resends testadresse, som kun leverer til
    kontoejeren, så mails forsvandt uden fejl. */
-export const EMAIL_FROM = Deno.env.get("EMAIL_FROM") ?? "Cykelbørsen <hej@xn--cykelbrsen-5cb.dk>";
+export const EMAIL_FROM = Deno.env.get("EMAIL_FROM") ?? "Cykelbørsen <hej@cykelboersen.dk>";
 
 export function esc(v: unknown): string {
   return String(v ?? "").replace(/[&<>"']/g, (c) =>
@@ -114,7 +114,7 @@ export function layout(content: string, reason = ""): string {
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
         <tr>
           <td style="background:${FOREST};padding:20px 32px;border-radius:6px 6px 0 0;">
-            <a href="${SITE}"><img src="https://xn--cykelbrsen-5cb.dk/img/brand/logo-dark-email.png" width="160" height="32" alt="Cykelbørsen" style="display:block;border:0;width:160px;height:32px;font:bold 20px ${FONT};color:#FFFFFF;"></a>
+            <a href="${SITE}"><img src="https://cykelboersen.dk/img/brand/logo-dark-email.png" width="160" height="32" alt="Cykelbørsen" style="display:block;border:0;width:160px;height:32px;font:bold 20px ${FONT};color:#FFFFFF;"></a>
           </td>
         </tr>
         <tr>
@@ -124,7 +124,7 @@ export function layout(content: string, reason = ""): string {
         </tr>
         <tr>
           <td style="padding:16px 32px 0;font:12px/1.5 ${FONT};color:${MUTED};">
-            ${reason ? `${reason}<br>` : ""}Cykelbørsen · <a href="${SITE}" style="color:${MUTED};">cykelbørsen.dk</a> · <a href="mailto:hej@xn--cykelbrsen-5cb.dk" style="color:${MUTED};">hej@cykelbørsen.dk</a>
+            ${reason ? `${reason}<br>` : ""}Cykelbørsen · <a href="${SITE}" style="color:${MUTED};">cykelboersen.dk</a> · <a href="mailto:hej@cykelboersen.dk" style="color:${MUTED};">hej@cykelbørsen.dk</a>
           </td>
         </tr>
       </table>
