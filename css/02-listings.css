@@ -403,14 +403,16 @@
 /* Stelnummer-skjold paa annoncekortet. Vises kun naar saelgeren har oplyst et
    nummer, og kun som ikon — teksten staar i fuld laengde paa annoncesiden.
    Forest, ikke graat: det er et tillidssignal og skal kunne ses, men det maa
-   ikke konkurrere med saelgerens navn. */
+   ikke konkurrere med saelgerens navn. Samme stoerrelse som person- og
+   pin-ikonet og ingen cirkel bag: den 20 px-cirkel var hoejere end teksten
+   og skubbede hele linjen ned paa de kort der havde skjoldet (30. dec.). */
 .card-frame-badge {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--surface-forest); color: var(--forest);
+  flex-shrink: 0; line-height: 1;
+  color: var(--forest);
   cursor: help;
 }
+.card-frame-badge svg { width: 12px; height: 12px; }
 .card-seller-bottom {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
 }
