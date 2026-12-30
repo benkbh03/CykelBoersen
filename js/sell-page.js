@@ -15,6 +15,7 @@ import { mountUpgradesEditor, normalizeUpgrades, UPGRADE_PROMINENT_TYPES } from 
 import { bikePath } from './bike-url.js';
 import { fieldTip } from './field-tip.js';
 import { conditionTagClass } from './condition-tag.js';
+import { previewHeroHTML, previewThumbsHTML, mountPreviewGallery } from './sell-preview-gallery.js';
 import { attachCityHint } from './city-normalize.js';
 import { readActingAs, readBikeForm, validateBikeForm, buildBikeRow } from './sell-submit.js';
 import { readDraftFields, writeDraftFields, clearDraft, readDraftImages, writeDraftImages } from './sell-draft-store.js';
@@ -1126,10 +1127,10 @@ export function createSellPage({
     const city  = c['sell-city'] || '';
 
     const _sf2 = getSelectedFiles();
-    const primaryImg = _sf2.find(f => f.isPrimary) || _sf2[0];
-    const heroHTML = primaryImg
-      ? `<img src="${primaryImg.url}" alt="" class="sell-desktop-preview-img">`
-      : `<div class="sell-desktop-preview-placeholder">Billede vises her</div>`;
+    // Hovedbilledet først, som på den færdige annonce; resten i rækkefølge.
+    const _prim = _sf2.find(f => f.isPrimary) || _sf2[0];
+    const _ordered = _prim ? [_prim, ..._sf2.filter(f => f !== _prim)] : [];
+    const heroHTML = previewHeroHTML(_ordered);
 
     const condBadge = cond
       ? `<div class="sell-desktop-preview-badge condition-tag ${conditionTagClass(cond)}">${esc(cond)}</div>`
@@ -1140,14 +1141,7 @@ export function createSellPage({
       ? (type || 'Kategori')
       : ([type, size, year].filter(Boolean).join(' · ') || 'Type · Størrelse · Årgang');
 
-    const thumbs = _sf2.length > 1
-      ? `<div class="sell-desktop-preview-thumbs">
-          ${_sf2.slice(0, 4).map(f => `
-            <div class="sell-desktop-preview-thumb ${f.isPrimary ? 'primary' : ''}">
-              <img src="${f.url}" alt="">
-            </div>`).join('')}
-         </div>`
-      : '';
+    const thumbs = previewThumbsHTML(_ordered);
 
     // Samme regel som det rigtige annoncekort (cardSellerLine): butiksnavnet
     // kun for forhandlere. En privat profil med et gammelt shop_name viste
@@ -1296,10 +1290,10 @@ export function createSellPage({
   function updateSellDesktopPreview() {
     const html = renderSellDesktopPreviewHTML();
     const el = document.getElementById('sell-desktop-preview');
-    if (el) el.innerHTML = html;
+    if (el) { el.innerHTML = html; mountPreviewGallery(el); }
     // Trin 3 på mobil viser samme forhåndsvisning under felterne.
     const el3 = document.getElementById('sell-step3-preview');
-    if (el3) el3.innerHTML = html;
+    if (el3) { el3.innerHTML = html; mountPreviewGallery(el3); }
   }
 
   function captureSellFormCache() {

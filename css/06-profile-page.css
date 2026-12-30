@@ -1734,15 +1734,27 @@ margin: 0; color: var(--charcoal); line-height: 1.15;
 .sell-desktop-preview-owner { color: var(--charcoal); font-weight: var(--weight-semibold); }
 .sell-desktop-preview-city { color: var(--muted); font-size: var(--text-xs); }
 
+/* Alle billeder på én række; stryg sidelæns på mobil (sell-preview-gallery.js). */
+.sell-preview-track {
+  display: flex; width: 100%; height: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.sell-preview-track::-webkit-scrollbar { display: none; }
+.sell-preview-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+
 .sell-desktop-preview-thumbs {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;
 }
 .sell-desktop-preview-thumb {
   aspect-ratio: 1 / 1; border-radius: var(--radius-sm); overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border); padding: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.sell-desktop-preview-thumb.primary { border: 2px solid var(--rust); }
-.sell-desktop-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sell-desktop-preview-thumb.active { border: 2px solid var(--rust); }
+.sell-desktop-preview-thumb:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.sell-desktop-preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ─── Tablet: keep mobile wizard centered but a bit wider ── */
 @media (min-width: 640px) and (max-width: 999px) {
