@@ -729,7 +729,7 @@ export function createSellPage({
 
       ${_isAcc() ? '' : `
       <div class="sell-import-link">
-        <div class="sell-import-title has-tip">Har du din annonce på DBA? ${fieldTip('Indsæt linket, så henter vi billede, tekst og pris.', { label: 'Om at hente fra DBA' })}</div>
+        <div class="sell-import-title">Har du din annonce på DBA?</div>
         <div class="sell-import-row">
           <input type="url" id="sell-import-url" inputmode="url" autocomplete="off"
             placeholder="Indsæt link til din DBA-annonce"
