@@ -1211,7 +1211,7 @@ footer p { color: color-mix(in srgb, var(--surface) 65%, transparent); /* 45 % g
 }
 .related-card {
   /* Samme kort som forsiden (.bike-card): hvid flade, 1 px kant, ingen skygge,
-     billede i 3:2 uden beskæring. Hover er et farveskift på kanten. */
+     billede i 3:2 der fylder hele feltet. Hover er et farveskift på kanten. */
   cursor: pointer;
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -1230,9 +1230,11 @@ footer p { color: color-mix(in srgb, var(--surface) 65%, transparent); /* 45 % g
   overflow: hidden;
 }
 .related-card-img img {
+  /* cover som på forsiden: et højformat-foto fik før en hvid kant i hver side. */
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  display: block;
 }
 .related-card-info {
   padding: var(--space-3);
