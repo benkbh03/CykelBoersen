@@ -12,6 +12,7 @@
    ============================================================ */
 
 import { esc } from './utils.js';
+import { fieldTip } from './field-tip.js';
 
 // Typer hvor sektionen står åben fra start. For de andre typer er den en
 // enkelt "Tilføj opgradering"-knap.
@@ -124,9 +125,7 @@ export function mountUpgradesEditor(root, { initial = [], prominent = false, onC
     const open = rows.length > 0;
     root.innerHTML = `
       <div class="upg-head">
-        <div class="upg-title">Opgraderinger <span class="hint">valgfrit</span></div>
-        <p class="upg-why">Har du skiftet hjul, gear eller andet siden købet? Skriv det her med prisen.
-          Listen står ved prisen i annoncen, så køberen kan se hvad prisen dækker over.</p>
+        <div class="upg-title has-tip">Opgraderinger <span class="hint">valgfrit</span> ${fieldTip('Har du skiftet hjul, gear eller andet siden købet? Skriv det her med prisen. Listen står ved prisen i annoncen, så køberen kan se, hvad prisen dækker over.', { label: 'Om opgraderinger' })}</div>
       </div>
       ${open ? `<div class="upg-rows">${rows.map(rowHTML).join('')}</div>` : ''}
       <datalist id="upg-parts-list">${PARTS_HINT.map(p => `<option value="${esc(p)}">`).join('')}</datalist>

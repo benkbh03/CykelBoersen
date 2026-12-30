@@ -3954,3 +3954,49 @@ margin: 0; color: var(--charcoal); line-height: 1.15;
   margin: var(--space-1) 0 0; font-family: var(--font-sans);
   font-size: var(--text-sm); color: var(--muted);
 }
+
+/* ── Forklaring bag "?" ved en overskrift (js/field-tip.js) ────────
+   Småskriften under overskrifterne i salgsflowet er flyttet ind i en boble
+   (brugeren, 30. dec.). Computer: vises når musen er over overskriften.
+   Telefon: tryk på overskriften eller "?". Boblen ligger oven på indholdet,
+   så siden ikke hopper når den åbner. */
+.has-tip { position: relative; cursor: pointer; }
+.sell-field label.has-tip { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); width: fit-content; max-width: 100%; }
+.sell-field label.has-tip .req,
+.sell-field label.has-tip .hint { margin-left: 0; }
+.upg-editor .upg-title.has-tip { display: flex; align-items: center; gap: var(--space-1); width: fit-content; max-width: 100%; }
+.upg-editor .upg-title.has-tip .hint { margin-left: 0; }
+.sell-import-title { margin-bottom: var(--space-3); }
+.upg-editor .upg-head { margin-bottom: var(--space-3); }
+
+.field-tip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; padding: 0; flex-shrink: 0;
+  border: 1.5px solid var(--muted); border-radius: 50%;
+  background: transparent; color: var(--muted);
+  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-semibold); line-height: 1;
+  cursor: pointer; transition: border-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.field-tip[hidden] { display: none !important; }
+.has-tip.is-tip-open .field-tip,
+.field-tip:focus-visible { border-color: var(--forest); color: var(--forest); }
+
+.field-tip-bubble {
+  display: none;
+  position: absolute; left: 0; top: calc(100% + var(--space-1)); z-index: 20;
+  width: max-content; max-width: min(340px, calc(100vw - 40px));
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg); color: var(--charcoal);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-regular);
+  line-height: 1.5; letter-spacing: 0; white-space: normal; text-align: left;
+  cursor: auto;
+}
+.has-tip.is-tip-open > .field-tip-bubble { display: block; }
+.field-tip[hidden] + .field-tip-bubble { display: none !important; }
+@media (hover: hover) {
+  .has-tip:hover > .field-tip-bubble { display: block; }
+  .has-tip:hover > .field-tip { border-color: var(--forest); color: var(--forest); }
+}

@@ -4,7 +4,7 @@
    ============================================================ */
 
 import { BIKE_COLORS } from './config.js';
-import { bikeTitle, iconShield, iconWrench, iconBike } from './utils.js';
+import { bikeTitle, iconWrench, iconBike } from './utils.js';
 import { renderColorSwatches, getSelectedColors, setSelectedColors } from './color-swatches.js';
 import { parseImportedListing } from './import-parse.js';
 import { startSellFlow, trackSellStep } from './sell-funnel.js';
@@ -13,6 +13,7 @@ import { enableDragReorder } from './drag-reorder.js';
 import { cleanAiSuggestion, cleanText, NOT_BIKE_MESSAGE } from './ai-suggestion-clean.js';
 import { mountUpgradesEditor, normalizeUpgrades, UPGRADE_PROMINENT_TYPES } from './bike-upgrades.js';
 import { bikePath } from './bike-url.js';
+import { fieldTip } from './field-tip.js';
 import { conditionTagClass } from './condition-tag.js';
 import { attachCityHint } from './city-normalize.js';
 import { readActingAs, readBikeForm, validateBikeForm, buildBikeRow } from './sell-submit.js';
@@ -726,13 +727,9 @@ export function createSellPage({
       <p id="sell-img-busy" class="sell-img-busy" role="status" aria-live="polite" hidden>Gør billederne klar…</p>
       <input type="file" id="sell-file-input" accept="image/*" multiple style="display:none" onchange="previewSellImages(this)">
 
-      ${_isAcc() || _importApplied ? '' : `
-      <p class="sell-ai-notice">Vi udfylder felterne ud fra dine billeder. Tjek bagefter, at de passer.</p>`}
-
       ${_isAcc() ? '' : `
       <div class="sell-import-link">
         <div class="sell-import-title">Har du din annonce på DBA?</div>
-        <div class="sell-import-sub">Indsæt linket, så henter vi billede, tekst og pris.</div>
         <div class="sell-import-row">
           <input type="url" id="sell-import-url" inputmode="url" autocomplete="off"
             placeholder="Indsæt link til din DBA-annonce"
@@ -860,8 +857,8 @@ export function createSellPage({
             ${opt(c['sell-size'] || '', ['XS (44–47 cm)','S (48–51 cm)','M (52–55 cm)','L (56–58 cm)','XL (59+ cm)'])}
           </select>
           <div class="size-cm-row">
-            <input type="number" id="sell-size-cm" placeholder="f.eks. 54" min="30" max="85" value="${c['sell-size-cm'] || ''}" onwheel="this.blur()">
-            <span class="size-cm-unit">cm <span class="size-cm-hint">– valgfri præcis størrelse</span></span>
+            <input type="number" id="sell-size-cm" placeholder="Præcis, fx 54" aria-label="Præcis stelstørrelse i cm (valgfri)" min="30" max="85" value="${c['sell-size-cm'] || ''}" onwheel="this.blur()">
+            <span class="size-cm-unit">cm</span>
           </div>
         </div>
         <div class="sell-field">
@@ -893,13 +890,13 @@ export function createSellPage({
       </div>
 
       <div class="sell-field">
-        <label>Farve(r) <span class="hint">(vælg én eller flere)</span></label>
+        <label class="has-tip">Farve(r) ${fieldTip('Vælg én eller flere farver.', { label: 'Om farve' })}</label>
         <div class="color-swatch-grid" id="sell-color-grid"></div>
       </div>
 
-      <div class="sell-form-grid-2 sell-grid-align">
+      <div class="sell-form-grid-2">
         <div class="sell-field">
-          <label>Geartype <span class="hint">(indvendig = navgear, udvendig = kædeskifter)</span></label>
+          <label class="has-tip">Geartype ${fieldTip('Indvendig gear sidder i baghjulets nav (navgear). Udvendig gear er en kædeskifter, hvor kæden hopper mellem tandhjul.', { label: 'Om geartype' })}</label>
           <select id="sell-geartype">
             <option value="">Vælg</option>
             <option value="Indvendig"${c['sell-geartype'] === 'Indvendig' ? ' selected' : ''}>Indvendig gear</option>
@@ -907,7 +904,7 @@ export function createSellPage({
           </select>
         </div>
         <div class="sell-field">
-          <label>Indstigning <span class="hint">&nbsp;</span></label>
+          <label class="has-tip">Indstigning ${fieldTip('Lav indstigning: stellet er lavt i midten, så man kan træde igennem. Høj indstigning: klassisk stel med vandret overrør.', { label: 'Om indstigning' })}</label>
           <select id="sell-step-type">
             <option value="">Vælg</option>
             <option value="Lav indstigning"${c['sell-step-type'] === 'Lav indstigning' ? ' selected' : ''}>Lav indstigning</option>
@@ -917,19 +914,18 @@ export function createSellPage({
       </div>
 
       <div class="sell-field">
-        <label>Pris <span class="req">*</span> <span class="hint">inkl. moms</span></label>
+        <label class="has-tip">Pris <span class="req">*</span> <span class="hint">inkl. moms</span> ${fieldTip('Har du skiftet dele siden købet? I næste trin kan du skrive dem op med priser, så køberen kan se, hvad prisen dækker over.', { label: 'Om prisen og opgraderinger', id: 'sell-upgrades-nudge', hidden: !UPGRADE_PROMINENT_TYPES.includes(c['sell-type']) || _isActingAs() })}</label>
         <div class="suffix-wrap">
           <input type="number" id="sell-price" placeholder="4.500" min="1" max="9999999" step="1" value="${c['sell-giveaway'] === '1' ? '' : (c['sell-price'] || '')}" onwheel="this.blur()"${c['sell-giveaway'] === '1' ? ' disabled' : ''}>
           <span class="suffix">kr.</span>
         </div>
         ${giveawayToggleHtml(c, isDealer)}
         <a href="/vurder-min-cykel/" onclick="event.preventDefault();openValuationModal()" class="sell-valuation-link">Ikke sikker på pris? Få gratis vurdering</a>
-        <p id="sell-upgrades-nudge" class="sell-upgrades-nudge"${UPGRADE_PROMINENT_TYPES.includes(c['sell-type']) && !_isActingAs() ? '' : ' hidden'}>Har du skiftet dele siden købet? I næste trin kan du skrive dem op med priser, så køberen kan se hvad prisen dækker over.</p>
       </div>
 
       ${isDealer ? `
       <div class="sell-field">
-        <label>Før-pris <span class="hint">(valgfri, vejl. udsalgspris; vises som rabat hvis højere end prisen)</span></label>
+        <label class="has-tip">Før-pris <span class="hint">valgfri</span> ${fieldTip('Vejledende udsalgspris. Er den højere end prisen, vises forskellen som rabat.', { label: 'Om før-pris' })}</label>
         <div class="suffix-wrap">
           <input type="number" id="sell-original-price" placeholder="f.eks. 5.999" min="1" max="9999999" step="1" value="${c['sell-original-price'] || ''}" onwheel="this.blur()">
           <span class="suffix">kr.</span>
@@ -940,30 +936,19 @@ export function createSellPage({
         <input type="text" id="sell-warranty" placeholder="f.eks. 2 års garanti" value="${esc(c['sell-warranty'] || '')}">
       </div>
       <div class="sell-field">
-        <label>Link til din webshop <span class="hint">(valgfrit, skjuler bud-knap så købere går direkte til din side)</span></label>
+        <label class="has-tip">Link til din webshop <span class="hint">valgfrit</span> ${fieldTip('Med et link skjules bud-knappen, og købere går direkte til din side.', { label: 'Om webshop-link' })}</label>
         <input type="url" id="sell-external-url" placeholder="https://din-webshop.dk/cykler/..." value="${esc(c['sell-external-url'] || '')}">
       </div>` : ''}
 
       <div class="sell-field sell-field--frame">
-        <label>Stelnummer <span class="hint">anbefalet</span></label>
-        <p class="sell-frame-why">
-          Når I mødes, kan køberen læse nummeret på stellet og slå det op i
-          politiets register. Annoncen får et mærke og viser de sidste 4 cifre,
-          så køberen kan se, at det er samme cykel.
-        </p>
+        <label class="has-tip">Stelnummer <span class="hint">anbefalet</span> ${fieldTip('Når I mødes, kan køberen læse nummeret på stellet og slå det op i politiets register. Annoncen får et mærke og viser de sidste 4 cifre, så køberen kan se, at det er samme cykel. Vi gemmer kun de sidste 4 cifre, aldrig hele nummeret.', { label: 'Om stelnummer' })}</label>
         <input type="text" id="sell-frame-number" placeholder="f.eks. WBK1234567" value="${esc(c['sell-frame-number'] || '')}" maxlength="50" autocomplete="off" oninput="checkFrameNumberFormat(this)">
         <div id="sell-frame-warn" class="sell-frame-warn" hidden></div>
-        <!-- Teksten SKAL ligge i ét <span>: .sell-frame-privacy er display:flex,
-             så løse tekstnoder og <strong> ville hver blive sin egen flex-item
-             og brække sætningen op i smalle kolonner. -->
-        <div class="sell-frame-privacy">
-          ${iconShield()}<span>Vi gemmer kun de sidste 4 cifre, aldrig hele nummeret.</span>
-        </div>
       </div>
 
       <button type="button" id="sell-advanced-toggle" class="sell-advanced-toggle" onclick="toggleAdvancedSpecs()" aria-expanded="false">
         <span class="sell-advanced-icon">▸</span>
-        <span class="sell-advanced-label" id="sell-advanced-label">Tekniske detaljer <span class="hint">(stærkt anbefalet for racere, MTB, gravel og el-cykler; købere filtrerer på dem)</span></span>
+        <span class="sell-advanced-label" id="sell-advanced-label">Tekniske detaljer <span class="hint">anbefalet</span></span>
       </button>
 
       <div id="sell-advanced-section" class="sell-advanced-section" style="display:none;">
@@ -985,7 +970,7 @@ export function createSellPage({
         </div>
 
         <div class="sell-field" data-suspension-only>
-          <label>Affjedring <span class="hint">(hardtail = kun forgaffel, fully = for + bag)</span></label>
+          <label class="has-tip">Affjedring ${fieldTip('Hardtail har kun affjedring i forgaflen. Fully har affjedring både for og bag.', { label: 'Om affjedring' })}</label>
           <select id="sell-suspension">
             <option value="">Vælg</option>
             ${opt(c['sell-suspension'] || '', _SUSPENSION_OPTS)}
@@ -994,7 +979,7 @@ export function createSellPage({
 
         <div class="sell-form-grid-2">
           <div class="sell-field" data-perf-only>
-            <label>Komponentgruppe <span class="hint">(fx Shimano 105)</span></label>
+            <label>Komponentgruppe</label>
             <input type="text" id="sell-groupset" list="sell-groupset-list" placeholder="Shimano 105" value="${esc(c['sell-groupset'] || '')}" autocomplete="off">
             <datalist id="sell-groupset-list">
               ${_GROUPSETS_HINT.map(g => `<option value="${esc(g)}">`).join('')}
@@ -1011,7 +996,7 @@ export function createSellPage({
         </div>
 
         <div class="sell-field">
-          <label>Vægt <span class="hint">(kg, fx 8.2)</span></label>
+          <label>Vægt</label>
           <div class="suffix-wrap">
             <input type="number" id="sell-weight-kg" placeholder="8.2" min="2" max="50" step="0.1" value="${c['sell-weight-kg'] || ''}" onwheel="this.blur()">
             <span class="suffix">kg</span>
@@ -1020,7 +1005,7 @@ export function createSellPage({
 
         <div class="sell-form-grid-2" data-ebike-only>
           <div class="sell-field">
-            <label>Motor <span class="hint">(fx Bosch Performance Line CX)</span></label>
+            <label>Motor</label>
             <input type="text" id="sell-motor" list="sell-motor-list" placeholder="Bosch / Shimano / Promovec…" value="${esc(c['sell-motor'] || '')}" autocomplete="off">
             <datalist id="sell-motor-list">
               ${_MOTORS_HINT.map(m => `<option value="${esc(m)}">`).join('')}
@@ -1035,7 +1020,7 @@ export function createSellPage({
           </div>
         </div>
         <div class="sell-field" data-ebike-only>
-          <label>Batteri <span class="hint">(Wh, fx 500)</span></label>
+          <label>Batteri</label>
           <div class="suffix-wrap">
             <input type="number" id="sell-battery-wh" placeholder="500" min="100" max="2000" step="1" value="${c['sell-battery-wh'] || ''}" onwheel="this.blur()">
             <span class="suffix">Wh</span>
@@ -1476,11 +1461,11 @@ export function createSellPage({
     const label = document.getElementById('sell-advanced-label');
     if (label) {
       if (isEbike) {
-        label.innerHTML = 'El-cykel-detaljer <span class="hint">(motor, batteri og placering; købere filtrerer på dem)</span>';
+        label.innerHTML = 'El-cykel-detaljer <span class="hint">anbefalet</span>';
       } else if (currentType && _PERF_TYPES.includes(currentType)) {
-        label.innerHTML = 'Tekniske detaljer <span class="hint">(gear, bremser og vægt; købere filtrerer på dem)</span>';
+        label.innerHTML = 'Tekniske detaljer <span class="hint">anbefalet</span>';
       } else {
-        label.innerHTML = 'Tekniske detaljer <span class="hint">(stærkt anbefalet for racere, MTB, gravel og el-cykler; købere filtrerer på dem)</span>';
+        label.innerHTML = 'Tekniske detaljer <span class="hint">anbefalet</span>';
       }
     }
 
