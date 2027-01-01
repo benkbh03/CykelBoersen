@@ -613,7 +613,9 @@
      ligger derfor højere end den geometriske. */
   /* 31. okt.: lidt foto under søgefeltet (52 px), så toppen af
      cyklisterne ses. Overskriften står på himlen øverst. */
-  .search-section { padding: 20px 16px 52px; }
+  /* 2. jan. 2027 (brugeren): blokken står i midten af fotoet, med lige
+     stor afstand over overskriften og under søgefeltet. */
+  .search-section { padding: 40px 16px; }
   .search-hero-text { margin-bottom: 12px; }
   .search-hero-pill { display: none; }
   .search-bar-wrap { flex-direction: column; gap: 6px; }
@@ -653,6 +655,12 @@
      tastaturets blå Søg-knap søger. Byfeltet får hele rækken. */
   .search-pill-btn { display: none; }
   .search-bar-city { flex: 1 1 100%; min-height: 44px; }
+  /* 2. jan. 2027 (brugeren): søgning og by på ÉN række. To felter oven på
+     hinanden blev en hvid kasse der dækkede det meste af fotoet. */
+  .search-bar { flex-wrap: nowrap; }
+  .search-bar-query { flex: 3 1 0; min-height: 46px; border-bottom: 0; padding: 0 6px 0 10px; }
+  .search-bar-city { flex: 2 1 0; min-height: 46px; border-left: 1px solid var(--border); padding-left: 10px; }
+  .search-bar-field .search-bar-icon { width: 16px; height: 16px; }
   /* Mobil: kompakt centreret pill under søgebaren (ikke full-width — bevarer
      visuelt hierarki hvor Søg-knappen i baren er primær handling). */
   .search-bar-wrap { flex-wrap: wrap; justify-content: center; }
